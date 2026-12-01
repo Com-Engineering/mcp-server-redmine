@@ -8,6 +8,7 @@ import { createProjectsHandlers } from "../projects.js";
 import { createTimeEntriesHandlers } from "../time_entries.js";
 import { createUserHandlers } from "../users.js";
 import { createAttachmentsHandlers } from "../attachments.js";
+import { createWikiHandlers } from "../wiki.js";
 import { formatAllowedStatuses } from "../../formatters/projects.js";
 
 const logger = {
@@ -26,6 +27,7 @@ describe("Tool registry", () => {
     ...createTimeEntriesHandlers(context),
     ...createUserHandlers(context),
     ...createAttachmentsHandlers(context),
+    ...createWikiHandlers(context),
   };
 
   // Same filter as the tools/list handler in handlers/index.ts

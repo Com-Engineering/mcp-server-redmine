@@ -4,6 +4,8 @@ import {
   ISSUE_DELETE_TOOL,
   ISSUE_UPDATE_TOOL,
   JOURNAL_UPDATE_TOOL,
+  WIKI_PAGE_CREATE_OR_UPDATE_TOOL,
+  WIKI_PAGE_DELETE_TOOL,
 } from "../index.js";
 
 /**
@@ -31,5 +33,17 @@ describe("Tool description guidance", () => {
   it("add_attachment asks for absolute paths of saved files", () => {
     expect(ATTACHMENT_ADD_TOOL.description).toContain("absolute paths");
     expect(ATTACHMENT_ADD_TOOL.description).toContain("full path of the saved file");
+  });
+
+  it("delete_wiki_page requires an explicit user request", () => {
+    expect(WIKI_PAGE_DELETE_TOOL.description).toContain("cannot be undone");
+    expect(WIKI_PAGE_DELETE_TOOL.description).toContain("explicitly asked");
+  });
+
+  it("create_or_update_wiki_page explains full replacement, version and misspelled titles", () => {
+    const description = WIKI_PAGE_CREATE_OR_UPDATE_TOOL.description;
+    expect(description).toContain("Replaces the whole page text");
+    expect(description).toContain("pass the version from get_wiki_page");
+    expect(description).toContain("misspelled title silently creates a new page");
   });
 });

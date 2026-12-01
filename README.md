@@ -14,6 +14,7 @@ Supports stable resources from Redmine REST API:
 - Projects (1.0~)
 - Users (1.1~)
 - Time Entries (1.1~)
+- Wiki Pages (2.2~)
 
 ### Tools
 
@@ -72,6 +73,24 @@ Supports stable resources from Redmine REST API:
   - Every file is checked first; if a file is missing or an upload fails, nothing is attached
   - Supports PNG, JPEG, GIF and WebP up to 3.5MB; other files are rejected
   - Requires an MCP client that supports image content (e.g. Claude Desktop, Claude Code)
+
+#### Wiki
+
+Requires the Wiki module to be enabled on the project. `project_id` accepts a project ID or identifier.
+
+- List Wiki Pages (`list_wiki_pages`)
+  - Shows each page's title, parent page, current version and last update time
+- Get Wiki Pages (`get_wiki_page`)
+  - Returns metadata (version, author, edit comment, attachments) and the page text as a separate block, exactly as stored (not escaped), so it can be edited and sent back as-is
+  - Older versions can be retrieved with `version`
+- Create/Update Wiki Pages (`create_or_update_wiki_page`)
+  - Creates the page if it does not exist, otherwise replaces its whole text; the result says which
+  - Pass the `version` from `get_wiki_page` to detect conflicts: if someone else edited the page in the meantime, nothing is saved and an error explains how to retry
+  - Supports an edit comment (`comments`) and a parent page (`parent_title`)
+  - Spaces in titles become underscores; titles containing `, . / ? ; : |` are rejected
+- Delete Wiki Pages (`delete_wiki_page`)
+  - Deletes all versions and attachments; cannot be undone
+  - Child pages are kept and become top-level pages
 
 ## Usage with Claude
 

@@ -15,6 +15,7 @@ import { createProjectsHandlers } from "./projects.js";
 import { createTimeEntriesHandlers } from "./time_entries.js";
 import { createUserHandlers } from "./users.js";
 import { createAttachmentsHandlers } from "./attachments.js";
+import { createWikiHandlers } from "./wiki.js";
 import { formatAllowedStatuses } from "../formatters/projects.js"; // Import the new formatter
 
 // Create handler context
@@ -36,6 +37,7 @@ const projectsHandlers = createProjectsHandlers(context, formatAllowedStatuses);
 const timeEntriesHandlers = createTimeEntriesHandlers(context);
 const usersHandlers = createUserHandlers(context);
 const attachmentsHandlers = createAttachmentsHandlers(context);
+const wikiHandlers = createWikiHandlers(context);
 
 // Create handler map
 const handlers = {
@@ -44,6 +46,7 @@ const handlers = {
   ...timeEntriesHandlers,
   ...usersHandlers,
   ...attachmentsHandlers,
+  ...wikiHandlers,
 };
 
 // Available tools list
@@ -87,6 +90,12 @@ const TOOLS: Tool[] = [
   // Attachment tools
   tools.ATTACHMENT_GET_TOOL,
   tools.ATTACHMENT_ADD_TOOL,
+
+  // Wiki tools
+  tools.WIKI_PAGE_LIST_TOOL,
+  tools.WIKI_PAGE_GET_TOOL,
+  tools.WIKI_PAGE_CREATE_OR_UPDATE_TOOL,
+  tools.WIKI_PAGE_DELETE_TOOL,
 ];
 
 // Initialize server

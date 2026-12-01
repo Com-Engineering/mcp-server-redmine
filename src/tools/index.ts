@@ -46,3 +46,11 @@ export {
   ATTACHMENT_GET_TOOL,
   ATTACHMENT_ADD_TOOL,
 } from "./attachments.js";
+
+// Wiki tools
+export {
+  WIKI_PAGE_LIST_TOOL,
+  WIKI_PAGE_GET_TOOL,
+  WIKI_PAGE_CREATE_OR_UPDATE_TOOL,
+  WIKI_PAGE_DELETE_TOOL,
+} from "./wiki.js";

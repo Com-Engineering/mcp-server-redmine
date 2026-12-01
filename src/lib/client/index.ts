@@ -3,6 +3,7 @@ import { ProjectsClient } from "./projects.js";
 import { TimeEntriesClient } from "./time_entries.js";
 import { UsersClient } from "./users.js";
 import { AttachmentsClient } from "./attachments.js";
+import { WikiClient } from "./wiki.js";
 import { RedmineApiError } from "./base.js";
 
 /**
@@ -14,6 +15,7 @@ export class RedmineClient {
   public readonly timeEntries: TimeEntriesClient;
   public readonly users: UsersClient;
   public readonly attachments: AttachmentsClient;
+  public readonly wiki: WikiClient;
 
   constructor() {
     this.issues = new IssuesClient();
@@ -21,6 +23,7 @@ export class RedmineClient {
     this.timeEntries = new TimeEntriesClient();
     this.users = new UsersClient();
     this.attachments = new AttachmentsClient();
+    this.wiki = new WikiClient();
   }
 }
 

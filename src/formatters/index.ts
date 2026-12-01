@@ -31,3 +31,8 @@ export {
 export {
   formatAttachment,
 } from "./attachments.js";
+
+export {
+  formatWikiPages,
+  formatWikiPageMeta,
+} from "./wiki.js";
