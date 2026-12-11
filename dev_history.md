@@ -5,6 +5,31 @@
 
 ---
 
+## 2026-12-11 本文を書くパラメータに Textile 記法の説明を追加
+
+### 背景
+
+接続先の Redmine は Textile 記法だが、LLM は既定で Markdown を書くため、`**太字**` や ```` ``` ```` がそのまま記号として表示されることが多かった。
+
+### 変更内容
+
+- 記法の説明を `src/tools/text_formatting.ts` の定数 `TEXTILE_FORMAT_GUIDE` にまとめ、Redmine が整形して表示する本文のパラメータの説明に付けた
+  - 「Markdown ではなく Textile で書く」ことと、太字・コード・見出し・リスト・リンク・表の Textile の書き方（Markdown との対比）
+
+| ツール | パラメータ |
+|---|---|
+| `create_issue` | `description` |
+| `update_issue` | `description`・`notes` |
+| `update_journal` | `notes` |
+| `add_attachment` | `notes` |
+| `create_or_update_wiki_page` | `text`（従来の「Textile or Markdown」を Textile に限定） |
+
+- `descriptions.test.ts` に、上記すべてに説明が付いていることのテストを追加
+- 接続先が Markdown 設定の Redmine に変わったときは、この定数を書き換える
+- サーバーの `instructions` での周知は、SDK（1.1.0）が未対応のため見送り
+
+---
+
 ## 2026-12-01 Wiki ページの一覧・取得・作成/更新・削除に対応
 
 ### 背景

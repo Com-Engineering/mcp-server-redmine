@@ -1,4 +1,5 @@
 import { Tool } from "@modelcontextprotocol/sdk/types.js";
+import { TEXTILE_FORMAT_GUIDE } from "./text_formatting.js";
 
 // Get attachment tool
 export const ATTACHMENT_GET_TOOL: Tool = {
@@ -53,7 +54,7 @@ export const ATTACHMENT_ADD_TOOL: Tool = {
       },
       notes: {
         type: "string",
-        description: "Comment added to the issue together with the attachments",
+        description: "Comment added to the issue together with the attachments. " + TEXTILE_FORMAT_GUIDE,
       },
       private_notes: {
         type: "boolean",

@@ -1,4 +1,5 @@
 import { Tool } from "@modelcontextprotocol/sdk/types.js";
+import { TEXTILE_FORMAT_GUIDE } from "./text_formatting.js";
 
 // List issues tool
 export const ISSUE_LIST_TOOL: Tool = {
@@ -126,7 +127,7 @@ export const ISSUE_CREATE_TOOL: Tool = {
       },
       description: {
         type: "string",
-        description: "Detailed issue description",
+        description: "Detailed issue description. " + TEXTILE_FORMAT_GUIDE,
       },
       category_id: {
         type: "number",
@@ -231,7 +232,8 @@ export const ISSUE_UPDATE_TOOL: Tool = {
         type: "string",
         description:
           "New issue description. Replaces the whole description, so to change only part of it, " +
-          "first get the current text with get_issue, edit it, and pass the full revised text",
+          "first get the current text with get_issue, edit it, and pass the full revised text. " +
+          TEXTILE_FORMAT_GUIDE,
       },
       category_id: {
         type: "number",
@@ -269,7 +271,7 @@ export const ISSUE_UPDATE_TOOL: Tool = {
       },
       notes: {
         type: "string",
-        description: "Add a note about the changes",
+        description: "Add a note about the changes. " + TEXTILE_FORMAT_GUIDE,
       },
       private_notes: {
         type: "boolean",
@@ -318,7 +320,7 @@ export const JOURNAL_UPDATE_TOOL: Tool = {
       },
       notes: {
         type: "string",
-        description: "New note text that replaces the existing one",
+        description: "New note text that replaces the existing one. " + TEXTILE_FORMAT_GUIDE,
       },
       private_notes: {
         type: "boolean",

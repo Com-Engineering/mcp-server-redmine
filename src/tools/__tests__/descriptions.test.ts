@@ -1,6 +1,7 @@
 import { expect, describe, it } from '@jest/globals';
 import {
   ATTACHMENT_ADD_TOOL,
+  ISSUE_CREATE_TOOL,
   ISSUE_DELETE_TOOL,
   ISSUE_UPDATE_TOOL,
   JOURNAL_UPDATE_TOOL,
@@ -45,5 +46,21 @@ describe("Tool description guidance", () => {
     expect(description).toContain("Replaces the whole page text");
     expect(description).toContain("pass the version from get_wiki_page");
     expect(description).toContain("misspelled title silently creates a new page");
+  });
+
+  it("every formatted-text parameter asks for Textile, not Markdown", () => {
+    const param = (tool: { inputSchema: { properties?: unknown } }, name: string) =>
+      (tool.inputSchema.properties as Record<string, { description: string }>)[name].description;
+    const targets = [
+      param(ISSUE_CREATE_TOOL, "description"),
+      param(ISSUE_UPDATE_TOOL, "description"),
+      param(ISSUE_UPDATE_TOOL, "notes"),
+      param(JOURNAL_UPDATE_TOOL, "notes"),
+      param(ATTACHMENT_ADD_TOOL, "notes"),
+      param(WIKI_PAGE_CREATE_OR_UPDATE_TOOL, "text"),
+    ];
+    for (const description of targets) {
+      expect(description).toContain("Textile markup, NOT Markdown");
+    }
   });
 });

@@ -1,4 +1,5 @@
 import { Tool } from "@modelcontextprotocol/sdk/types.js";
+import { TEXTILE_FORMAT_GUIDE } from "./text_formatting.js";
 
 const PROJECT_ID_PROPERTY = {
   type: "string",
@@ -71,7 +72,7 @@ export const WIKI_PAGE_CREATE_OR_UPDATE_TOOL: Tool = {
       title: TITLE_PROPERTY,
       text: {
         type: "string",
-        description: "Full page text that replaces the existing one, in the project's text formatting (Textile or Markdown)",
+        description: "Full page text that replaces the existing one. " + TEXTILE_FORMAT_GUIDE,
       },
       comments: {
         type: "string",
