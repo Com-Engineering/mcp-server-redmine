@@ -45,6 +45,7 @@ export {
 export {
   ATTACHMENT_GET_TOOL,
   ATTACHMENT_ADD_TOOL,
+  ATTACHMENT_DELETE_TOOL,
 } from "./attachments.js";
 
 // Wiki tools

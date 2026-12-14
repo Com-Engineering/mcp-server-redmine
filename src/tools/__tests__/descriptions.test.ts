@@ -1,6 +1,7 @@
 import { expect, describe, it } from '@jest/globals';
 import {
   ATTACHMENT_ADD_TOOL,
+  ATTACHMENT_DELETE_TOOL,
   ISSUE_CREATE_TOOL,
   ISSUE_DELETE_TOOL,
   ISSUE_UPDATE_TOOL,
@@ -34,6 +35,11 @@ describe("Tool description guidance", () => {
   it("add_attachment asks for absolute paths of saved files", () => {
     expect(ATTACHMENT_ADD_TOOL.description).toContain("absolute paths");
     expect(ATTACHMENT_ADD_TOOL.description).toContain("full path of the saved file");
+  });
+
+  it("delete_attachment requires an explicit user request", () => {
+    expect(ATTACHMENT_DELETE_TOOL.description).toContain("cannot be undone");
+    expect(ATTACHMENT_DELETE_TOOL.description).toContain("explicitly asked");
   });
 
   it("delete_wiki_page requires an explicit user request", () => {

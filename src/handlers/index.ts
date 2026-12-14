@@ -90,6 +90,7 @@ const TOOLS: Tool[] = [
   // Attachment tools
   tools.ATTACHMENT_GET_TOOL,
   tools.ATTACHMENT_ADD_TOOL,
+  tools.ATTACHMENT_DELETE_TOOL,
 
   // Wiki tools
   tools.WIKI_PAGE_LIST_TOOL,

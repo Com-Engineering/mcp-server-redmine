@@ -73,6 +73,10 @@ Supports stable resources from Redmine REST API:
   - Every file is checked first; if a file is missing or an upload fails, nothing is attached
   - Supports PNG, JPEG, GIF and WebP up to 3.5MB; other files are rejected
   - Requires an MCP client that supports image content (e.g. Claude Desktop, Claude Code)
+- Delete Attachments (`delete_attachment`)
+  - Works for both issue and wiki page attachments
+  - Find attachment IDs with `get_issue` (`include=attachments`) or `get_wiki_page`
+  - Cannot be undone
 
 #### Wiki
 

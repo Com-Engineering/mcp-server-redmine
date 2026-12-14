@@ -64,3 +64,26 @@ export const ATTACHMENT_ADD_TOOL: Tool = {
     required: ["issue_id", "file_paths"],
   },
 };
+
+// Delete attachment tool
+export const ATTACHMENT_DELETE_TOOL: Tool = {
+  name: "delete_attachment",
+  description:
+    "Delete an attachment permanently by its ID. " +
+    "Works for attachments of issues and wiki pages alike. " +
+    "Attachment IDs can be found with get_issue using include=attachments, or with get_wiki_page. " +
+    "This action cannot be undone. " +
+    "Use only when the user has explicitly asked to delete this specific attachment; " +
+    "never call it on your own initiative, e.g. to clean up after a test. " +
+    "If unsure, ask the user first.",
+  inputSchema: {
+    type: "object",
+    properties: {
+      id: {
+        type: "number",
+        description: "ID of the attachment to delete",
+      },
+    },
+    required: ["id"],
+  },
+};

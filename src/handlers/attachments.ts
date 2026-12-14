@@ -5,6 +5,7 @@ import {
   ValidationError,
 } from "./types.js";
 import * as formatters from "../formatters/index.js";
+import { RedmineApiError } from "../lib/client/base.js";
 import { readFile, stat } from "node:fs/promises";
 import { basename, extname, isAbsolute } from "node:path";
 import type { RedmineIssueUpload } from "../lib/types/index.js";
@@ -161,6 +162,26 @@ async function readUploadFiles(paths: unknown): Promise<UploadFile[]> {
   return files;
 }
 
+/**
+ * Convert a delete_attachment error into a readable message.
+ * Redmine answers 404 and 403 with an empty body, so explain them here.
+ */
+function deleteErrorMessage(error: unknown, id: number): string {
+  if (error instanceof RedmineApiError) {
+    if (error.status === 404) {
+      return `Attachment #${id} not found. ` +
+        "It may have already been deleted, the ID may be wrong, " +
+        "or the API user may not be allowed to see it. " +
+        "Check attachment IDs with get_issue using include=attachments, or with get_wiki_page.";
+    }
+    if (error.status === 403) {
+      return `Not allowed to delete attachment #${id} (403). ` +
+        "The API user needs permission to edit the issue or wiki page the attachment belongs to.";
+    }
+  }
+  return error instanceof Error ? error.message : String(error);
+}
+
 function optionalString(argsObj: Record<string, unknown>, key: string): string | undefined {
   const value = argsObj[key];
   return value === undefined || value === null ? undefined : String(value);
@@ -292,6 +313,45 @@ export function createAttachmentsHandlers(context: HandlerContext) {
             {
               type: "text",
               text: [`Attached ${files.length} file(s) to issue #${issueId}`, ...lines].join("\n"),
+            },
+          ],
+          isError: false,
+        };
+      } catch (error) {
+        return errorResponse(error instanceof Error ? error.message : String(error));
+      }
+    },
+
+    /**
+     * Deletes an attachment permanently
+     */
+    delete_attachment: async (args: unknown): Promise<MediaToolResponse> => {
+      try {
+        // Validate input structure
+        if (typeof args !== 'object' || args === null) {
+          throw new ValidationError("Arguments must be an object");
+        }
+
+        const argsObj = args as Record<string, unknown>;
+
+        // Validate required fields
+        if (!('id' in argsObj)) {
+          throw new ValidationError("id is required");
+        }
+
+        const id = asNumber(argsObj.id);
+
+        try {
+          await client.attachments.deleteAttachment(id);
+        } catch (error) {
+          return errorResponse(deleteErrorMessage(error, id));
+        }
+
+        return {
+          content: [
+            {
+              type: "text",
+              text: `Attachment #${id} deleted successfully`,
             },
           ],
           isError: false,

@@ -69,6 +69,10 @@ Redmine REST API の Stable なリソースに対応しています：
   - 先に全ファイルを確認し、存在しないファイルやアップロード失敗があれば何も添付しない
   - PNG / JPEG / GIF / WebP（3.5MB まで）に対応。それ以外のファイルはエラーを返す
   - 画像コンテンツに対応した MCP クライアント（Claude Desktop、Claude Code など）が必要
+- 添付ファイルの削除（`delete_attachment`）
+  - チケットの添付ファイルにも Wiki ページの添付ファイルにも使える
+  - 添付ファイル ID は `get_issue`（`include=attachments`）または `get_wiki_page` で確認
+  - 削除すると元に戻せない
 
 #### Wiki 関連
 

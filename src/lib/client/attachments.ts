@@ -53,4 +53,16 @@ export class AttachmentsClient extends BaseClient {
     );
     return RedmineUploadResultSchema.parse(response.upload);
   }
+
+  /**
+   * Delete an attachment (of an issue, wiki page or any other container)
+   *
+   * @param id Attachment ID
+   * @returns Promise that resolves when the attachment is deleted
+   */
+  async deleteAttachment(id: number): Promise<void> {
+    await this.performRequest(`attachments/${id}.json`, {
+      method: "DELETE",
+    });
+  }
 }
